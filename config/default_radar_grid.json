@@ -1,0 +1,54 @@
+{
+  "schema_id": "oss.grant_funding_radar.grid.v1",
+  "parameters": {
+    "cash_weight_pct": 100,
+    "equity_weight_pct": 75,
+    "credit_weight_pct": 45,
+    "non_dilutive_bonus_pct": 25,
+    "urgent_deadline_days": 30,
+    "urgent_multiplier_pct": 135,
+    "pct_divisor": 100,
+    "min_hours_denom": 10,
+    "round_digits": 2,
+    "http_timeout_sec": 20,
+    "feed_limit": 10
+  },
+  "sample_programs": [
+    {
+      "opp_id": "P01_non_dilutive_sbir",
+      "name": "Federal SBIR Phase I Research Grant",
+      "category": "cash_grant",
+      "non_dilutive": true,
+      "award_mid_usd": 305000,
+      "win_prob_pct": 14,
+      "hours_to_complete": 3.0,
+      "days_to_deadline": 25,
+      "readiness_pct": 85,
+      "url": "https://seedfund.nsf.gov/"
+    },
+    {
+      "opp_id": "P02_cloud_startup_credits",
+      "name": "Cloud & Analytics Startup Credit Tier",
+      "category": "cloud_credits",
+      "non_dilutive": true,
+      "award_mid_usd": 50000,
+      "win_prob_pct": 70,
+      "hours_to_complete": 0.5,
+      "days_to_deadline": 30,
+      "readiness_pct": 95,
+      "url": "https://example.org/credits"
+    },
+    {
+      "opp_id": "P03_preseed_accelerator",
+      "name": "AI Pre-Seed Accelerator Cohort",
+      "category": "equity_preseed",
+      "non_dilutive": false,
+      "award_mid_usd": 250000,
+      "win_prob_pct": 12,
+      "hours_to_complete": 2.5,
+      "days_to_deadline": 40,
+      "readiness_pct": 88,
+      "url": "https://example.org/accelerator"
+    }
+  ]
+}
