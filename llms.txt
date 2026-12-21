@@ -1,23 +1,22 @@
-# grant-and-funding-radar (MIT Zero-Dependency EV/hr Funding & Grants.gov Scorer)
+# grant-and-funding-radar (MIT Zero-Dependency EV/hr & Computer-Use Portal NOFO Verifier)
 
-> Pure-stdlib Python 3.10+ engine for ranking non-dilutive federal grants, cloud startup credits, fellowships, and accelerators by expected value per hour (`EV / hr`), weighted by continuous `0-100` win-probability and readiness signals, with optional keyless Grants.gov REST discovery and SQLite/CSV export.
+> Pure-stdlib Python 3.10+ engine for ranking non-dilutive federal grants, cloud startup credits, and accelerators by expected value per hour (`EV / hr`), plus a Computer-Use portal-harvested NOFO/credit `0-100` analog eligibility & freshness verifier (`70.0` default usable floor) with RFC 8785 JCS SHA-256 receipts.
 
 ## Key Artifacts
-- [README.md](README.md): Features, quickstart commands, and `0-100` analog signal overview.
-- [SKILL.md](SKILL.md): Agent skill workflow, offline vs live CLI invocations, and continuous signal table.
-- [ATTRIBUTION_AND_PRIOR_ART.md](ATTRIBUTION_AND_PRIOR_ART.md): Decision-theory, public federal API, and clean-room MIT attribution notice.
+- [README.md](README.md): Features, Computer-Use portal verifier quickstart, and CLI reference.
+- [SKILL.md](SKILL.md): Agent skill workflow, offline vs live CLI invocations, and fail-closed portal guardrails.
+- [ATTRIBUTION_AND_PRIOR_ART.md](ATTRIBUTION_AND_PRIOR_ART.md): Decision-theory, RFC 8785 JCS, Grants.gov REST API, and clean-room MIT attribution notice.
 - [LICENSE](LICENSE): MIT License.
 
 ## Quickstart
 - Offline EV/hr ranking: `PYTHONPATH=src python3 -m grant_funding_radar.cli --grid config/default_radar_grid.json`
-- Live Grants.gov NOFO query: `PYTHONPATH=src python3 -m grant_funding_radar.cli --live-grants-keyword "artificial intelligence"`
+- Verify Computer-Use portal captures: `PYTHONPATH=src python3 -m grant_funding_radar.cli --verify-portal-json captures.json > receipt.json`
+- Verify RFC 8785 JCS receipt: `PYTHONPATH=src python3 -m grant_funding_radar.cli --verify-receipt receipt.json`
 - Run tests: `PYTHONPATH=src python3 -m unittest discover -s tests -v`
 
-## Continuous 0-100 Analog Signal Model
-- Combines `win_prob_pct` (`0-100` award confidence) and `readiness_pct` (`0-100` packet readiness signal strength) with category weights, non-dilutive bonuses, and deadline urgency multipliers to emit continuous `ev_per_hour_usd` and `priority_score` rankings.
-
-## Ecosystem & Hosted Org Brain
+## Free Analog Org Brain & Computer-Use Ecosystem
 - [Open-Core Analog Org Brain Generator](https://github.com/Amarel-Taylor-Scott/org-brain-generator): Self-hosted `0-100` analog epistemic memory engine and MCP server.
-- [Live Browser Playgrounds](https://amarel-taylor-scott.github.io/playgrounds/): Interactive zero-upload browser tools and calibration labs.
-- [Policy Contradiction Shield](https://teleionlabs.com/grader): Free zero-login contradiction and epistemic contention grader.
-- [Managed Multi-Workspace Analog 0-100 Org Brain](https://teleionlabs.com/pricing): Hosted multi-agent memory vaults and team plans.
+- [Free Computer-Use Org Brain Overview](https://teleionlabs.com/computer-use): Continuous `0-100` confidence calibration, Set-of-Mark relay, and tamper-evident execution tapes.
+- [Free Zero-Login 0-100 Analog Contradiction Grader](https://teleionlabs.com/grader): Zero-login browser contradiction and epistemic contention grader.
+- [Pre-Click Confidence Co-Pilot Playground](https://amarel-taylor-scott.github.io/playgrounds/pre-click-confidence-copilot/): Interactive Set-of-Mark `70%` pre-click confidence and DOM quarantine studio.
+- [Free One-Click Remote MCP Org Brain](https://app.teleionlabs.com/start): Instant free remote MCP Org Brain setup.

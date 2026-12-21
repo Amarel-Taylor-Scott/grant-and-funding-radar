@@ -1,17 +1,17 @@
 ---
 name: grant-and-funding-radar
-description: Zero-dependency Python engine for ranking non-dilutive grants, cloud startup credits, and accelerators by expected value per founder hour (EV/hr) with optional live Grants.gov NOFO discovery and SQLite/CSV export.
+description: Zero-dependency Python EV/hr funding ranker and Computer-Use portal-harvested NOFO/credit 0-100 analog signal verifier (70.0 default usable floor) with RFC 8785 JCS receipts and Grants.gov NOFO discovery.
 ---
 
 # grant-and-funding-radar
 
-Use this skill to evaluate and prioritize non-dilutive federal R&D grants, cloud/compute credit programs, fellowships, and startup accelerators using a grid-configured expected-value-per-hour (`EV / hr`) model, with optional live search against the public Grants.gov REST endpoint.
+Use this skill to rank non-dilutive federal R&D grants, cloud credit programs, and accelerators by expected value per founder hour (`EV / hr`) and to verify Computer-Use portal-harvested NOFO/credit captures on a continuous `0-100` analog eligibility and freshness scale (`70.0` default usable floor) with tamper-evident RFC 8785 JCS SHA-256 receipts.
 
 ## Guarantees and Scope
 
-- Pure Python 3.10+ standard library (`json`, `csv`, `sqlite3`, `hashlib`, `urllib.request`, `argparse`): zero third-party runtime dependencies.
-- Grid-parameterized scoring (`config/default_radar_grid.json`): category weights (`cash_weight_pct`, `credit_weight_pct`, `equity_weight_pct`), non-dilutive multipliers, urgency windows, minimum hour denominators, and timeouts are resolved from declarative JSON configuration.
-- Offline-first evaluation: `score_programs()` and `export_sqlite_and_csv()` run completely offline; network access occurs only when `--live-grants-keyword` is explicitly passed.
+- Pure Python 3.10+ standard library (`json`, `csv`, `sqlite3`, `hashlib`, `hmac`, `re`, `urllib.request`, `argparse`): zero third-party runtime dependencies.
+- Grid-parameterized scoring & verification (`config/default_radar_grid.json` and `src/grant_funding_radar/data/default_radar_grid.json`): category weights, urgency multipliers, freshness decay windows, usable floors (`default` `70.0`, `strict_nofo` `80.0`, `fast_triage` `60.0`), and JCS limits are resolved declaratively.
+- Fail-closed portal handoff & OS-14 redaction: Login.gov / SAM.gov / CAPTCHA / MFA checkpoints immediately force `halt_for_operator_handoff` (`0.0` confidence), and Bearer/API keys + emails are redacted before receipt sealing.
 
 ## Deterministic CLI Workflow
 
@@ -19,33 +19,21 @@ Use this skill to evaluate and prioritize non-dilutive federal R&D grants, cloud
 # 1. Rank configured programs offline by EV/hr and composite priority_score
 PYTHONPATH=src python3 -m grant_funding_radar.cli --grid config/default_radar_grid.json
 
-# 2. Query live posted Notices of Funding Opportunity from Grants.gov alongside grid ranking
-PYTHONPATH=src python3 -m grant_funding_radar.cli --grid config/default_radar_grid.json --live-grants-keyword "artificial intelligence"
+# 2. Verify Computer-Use portal-harvested NOFO/credit captures + RFC 8785 JCS receipt
+PYTHONPATH=src python3 -m grant_funding_radar.cli --verify-portal-json captures.json > portal_receipt.json
+PYTHONPATH=src python3 -m grant_funding_radar.cli --verify-receipt portal_receipt.json
 
-# 3. Export ranked pipeline to SQLite and CSV from Python
-PYTHONPATH=src python3 -c "import json; from pathlib import Path; from grant_funding_radar.engine import score_programs, export_sqlite_and_csv; g = json.loads(Path('config/default_radar_grid.json').read_text()); export_sqlite_and_csv(score_programs(g['sample_programs'], g['parameters']), Path('/tmp/radar.sqlite'), Path('/tmp/radar.csv'))"
+# 3. Query live posted Notices of Funding Opportunity from Grants.gov
+PYTHONPATH=src python3 -m grant_funding_radar.cli --live-grants-keyword "artificial intelligence"
 
-# 4. Run unit test suite
+# 4. Run full unit and AST zero-magic-literal test suite
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
-
-## Continuous `0-100` Analog Signal Interpretation
-
-Instead of binary yes/no eligibility labels, `grant-and-funding-radar` consumes and normalizes `0-100` continuous signals to order capital opportunities:
-
-| Signal / Metric | Scale / Unit | Epistemic & Operational Meaning |
-| --- | --- | --- |
-| `win_prob_pct` | `0 - 100` | Estimated analog confidence of award given current technical and organizational evidence |
-| `readiness_pct` | `0 - 100` | Submission readiness signal strength (registrations, narrative completeness, supporting exhibits) |
-| `ev_per_hour_usd` | USD / hr | Raw expected dollar yield per founder/grant-writer hour (`(award_mid_usd * win_prob) / hours`) |
-| `priority_score` | Weighted USD / hr | Urgency-, dilution-, category-, and `0-100` readiness-adjusted value density for queue ordering |
-
-Normalize `priority_score` across an active cohort (`100 * score / max_score`) when merging funding opportunities into a `0-100` Analog Org Brain decision queue.
 
 ## Reference Files
 
 - Overview and quickstart: [README.md](README.md)
-- Default scoring grid: [config/default_radar_grid.json](config/default_radar_grid.json)
+- Default scoring & verification grid: [config/default_radar_grid.json](config/default_radar_grid.json)
 - LLM discovery manifest: [llms.txt](llms.txt)
 - Prior art and originality notice: [ATTRIBUTION_AND_PRIOR_ART.md](ATTRIBUTION_AND_PRIOR_ART.md)
 - License terms: [LICENSE](LICENSE)

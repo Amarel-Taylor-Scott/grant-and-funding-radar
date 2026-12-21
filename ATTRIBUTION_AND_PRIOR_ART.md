@@ -1,12 +1,12 @@
 # Attribution, Prior Art, and Originality Notice
 
-This repository contains **original, clean-room Python standard library implementations** released under the MIT License ([LICENSE](LICENSE)). No third-party source code or proprietary grant databases are copied or vendored into `src/` or `config/`.
+This repository contains **original, clean-room Python standard library implementations** released under the MIT License ([LICENSE](LICENSE)). No third-party source code or proprietary funding databases are copied or vendored into `src/` or `tests/`.
 
 | Concept Used | Foundational Author(s) / Standard | Reference | Our Implementation |
 | --- | --- | --- | --- |
-| Expected Value & Value-Density Allocation | J. von Neumann, O. Morgenstern (1944); G. B. Dantzig (1957) | *Theory of Games and Economic Behavior*; value-per-unit-effort knapsack ordering | `expected_value_usd`, `ev_per_hour_usd`, and weighted `priority_score` ranking in `src/grant_funding_radar/engine.py`. |
-| Federal Funding Opportunity Search API | U.S. Department of Health and Human Services / Grants.gov | Public Grants.gov REST API (`POST /v1/api/search2`) for posted Notices of Funding Opportunity | Keyless stdlib `urllib.request` connector and agency/deadline normalizer in `fetch_grants_gov()`. |
-| Content-Addressed Signal Identifiers | NIST | FIPS 180-4 (SHA-256) | Deterministic `signal_id` digest generation over `(source, opp_id, title)` in `src/grant_funding_radar/engine.py`. |
-| Portable Relational & Tabular Persistence | R. Hipp (SQLite); Y. Shafranovich (IETF RFC 4180) | Public-domain SQLite engine; RFC 4180 CSV specification | `export_sqlite_and_csv()` persistence pipeline in `src/grant_funding_radar/engine.py`. |
+| Expected Value & Time-Weighted Capital Allocation | J. von Neumann, O. Morgenstern (1944) | *Theory of Games and Economic Behavior* | Grid-parameterized `EV / hr` and non-dilutive urgency scoring in `src/grant_funding_radar/engine.py`. |
+| Public Federal Grants Discovery API | U.S. Department of Health and Human Services / Grants.gov | Public keyless `https://api.grants.gov/v1/api/search2` REST endpoint | Optional read-only `fetch_grants_gov()` query client in `src/grant_funding_radar/engine.py`. |
+| JSON Canonicalization Scheme (JCS) | A. Rundgren, B. Jordan, S. Erdtman (2020) | IETF RFC 8785 (*JSON Canonicalization Scheme (JCS)*) | Pure-stdlib UTF-16 code-unit sorting, ECMAScript number formatting, and SHA-256 receipt sealing in `src/grant_funding_radar/jcs.py` and `portal_verifier.py`. |
+| Continuous 0-100 Analog Eligibility & Freshness Verification | Teleion Labs Analog Epistemic Architecture | `70.0` default usable floor + sub-floor manifold retention + fail-closed portal handoff | Grid-governed `verify_portal_funding_signals()` in `src/grant_funding_radar/portal_verifier.py`. |
 
 Please report any missing attribution or license notice issue via the repository issue tracker.

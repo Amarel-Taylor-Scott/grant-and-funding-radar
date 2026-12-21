@@ -1,8 +1,28 @@
 [build-system]
-requires = ["setuptools"]
+requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "grant-and-funding-radar"
-version = "0.1.0"
+version = "0.2.0"
+description = "Zero-dependency Python EV/hr funding ranker and Computer-Use portal-harvested NOFO/credit 0-100 analog signal verifier with RFC 8785 JCS receipts."
+readme = "README.md"
+license = { text = "MIT" }
 requires-python = ">=3.10"
+authors = [{ name = "Amarel Taylor Scott" }]
+keywords = ["grants", "nofo", "cloud-credits", "computer-use", "rfc8785", "analog-confidence"]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/Amarel-Taylor-Scott/grant-and-funding-radar"
+Issues = "https://github.com/Amarel-Taylor-Scott/grant-and-funding-radar/issues"
+Documentation = "https://teleionlabs.com/computer-use"
+
+[project.scripts]
+grant-and-funding-radar = "grant_funding_radar.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+grant_funding_radar = ["data/*.json"]

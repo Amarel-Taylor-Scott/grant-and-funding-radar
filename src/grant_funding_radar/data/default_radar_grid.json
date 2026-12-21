@@ -1,0 +1,140 @@
+{
+  "schema_id": "oss.grant_funding_radar.grid.v2",
+  "parameters": {
+    "cash_weight_pct": 100,
+    "equity_weight_pct": 75,
+    "credit_weight_pct": 45,
+    "non_dilutive_bonus_pct": 25,
+    "urgent_deadline_days": 30,
+    "urgent_multiplier_pct": 135,
+    "pct_divisor": 100,
+    "min_hours_denom": 10,
+    "round_digits": 2,
+    "http_timeout_sec": 20,
+    "feed_limit": 10
+  },
+  "jcs": {
+    "min_scientific_exp_inclusive": 21,
+    "max_small_scientific_exp_exclusive": -6,
+    "control_char_limit": 32,
+    "unicode_escape_width": 4,
+    "surrogate_low": 55296,
+    "surrogate_high": 57343,
+    "max_nesting_depth": 64,
+    "separators": [",", ":"],
+    "char_escape_map": {
+      "\"": "\\\"",
+      "\\": "\\\\",
+      "\b": "\\b",
+      "\f": "\\f",
+      "\n": "\\n",
+      "\r": "\\r",
+      "\t": "\\t"
+    }
+  },
+  "portal_signal_verifier": {
+    "receipt_schema_id": "universal.portal_funding_signal_receipt.v1",
+    "scale_max": 100.0,
+    "round_digits": 2,
+    "sha256_hex_length": 64,
+    "json_indent": 2,
+    "max_excerpt_chars": 240,
+    "default_regime": "default",
+    "allowed_numeric_literals": [0, 1, -1, 0.0, 1.0],
+    "bounds": {
+      "usable_confidence_floor_0_100": [50.0, 95.0]
+    },
+    "regimes": {
+      "default": {
+        "usable_confidence_floor_0_100": 70.0,
+        "max_freshness_age_days": 30
+      },
+      "strict_nofo": {
+        "usable_confidence_floor_0_100": 80.0,
+        "max_freshness_age_days": 14
+      },
+      "fast_triage": {
+        "usable_confidence_floor_0_100": 60.0,
+        "max_freshness_age_days": 60
+      }
+    },
+    "weights": {
+      "eligibility": 0.45,
+      "freshness": 0.35,
+      "provenance": 0.20
+    },
+    "default_eligibility_0_100": 75.0,
+    "provenance_refs_saturation": 2,
+    "expired_deadline_penalty_0_100": 60.0,
+    "handoff_patterns": [
+      {
+        "id": "captcha_or_turnstile",
+        "regex": "\\b(?:recaptcha|hcaptcha|turnstile|verify\\s+you\\s+are\\s+human|captcha|cloudflare\\s+challenge)\\b"
+      },
+      {
+        "id": "portal_auth_or_mfa",
+        "regex": "\\b(?:login\\.gov|sam\\.gov\\s+sign\\s+in|two-factor|2fa\\s+code|enter\\s+your\\s+password|authenticator\\s+code|security\\s+checkpoint)\\b"
+      }
+    ],
+    "scrub_patterns": [
+      {
+        "id": "em_dash",
+        "regex": "\\u2014",
+        "replacement": " - "
+      },
+      {
+        "id": "bearer_token",
+        "regex": "(?i)\\bBearer\\s+[A-Za-z0-9._~+/=-]{10,}",
+        "replacement": "Bearer [REDACTED_TOKEN]"
+      },
+      {
+        "id": "api_key",
+        "regex": "\\b(?:ghp_[A-Za-z0-9]{16,}|github_pat_[A-Za-z0-9_]{16,}|sk-[A-Za-z0-9_-]{16,}|AKIA[0-9A-Z]{16})\\b",
+        "replacement": "[REDACTED_KEY]"
+      },
+      {
+        "id": "email_address",
+        "regex": "\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b",
+        "replacement": "[REDACTED_EMAIL]"
+      }
+    ]
+  },
+  "sample_programs": [
+    {
+      "opp_id": "P01_non_dilutive_sbir",
+      "name": "Federal SBIR Phase I Research Grant",
+      "category": "cash_grant",
+      "non_dilutive": true,
+      "award_mid_usd": 305000,
+      "win_prob_pct": 14,
+      "hours_to_complete": 3.0,
+      "days_to_deadline": 25,
+      "readiness_pct": 85,
+      "url": "https://seedfund.nsf.gov/"
+    },
+    {
+      "opp_id": "P02_cloud_startup_credits",
+      "name": "Cloud & Analytics Startup Credit Tier",
+      "category": "cloud_credits",
+      "non_dilutive": true,
+      "award_mid_usd": 50000,
+      "win_prob_pct": 70,
+      "hours_to_complete": 0.5,
+      "days_to_deadline": 30,
+      "readiness_pct": 95,
+      "url": "https://example.org/credits"
+    },
+    {
+      "opp_id": "P03_preseed_accelerator",
+      "name": "AI Pre-Seed Accelerator Cohort",
+      "category": "equity_preseed",
+      "non_dilutive": false,
+      "award_mid_usd": 250000,
+      "win_prob_pct": 12,
+      "hours_to_complete": 2.5,
+      "days_to_deadline": 40,
+      "readiness_pct": 88,
+      "url": "https://example.org/accelerator"
+    }
+  ]
+}
