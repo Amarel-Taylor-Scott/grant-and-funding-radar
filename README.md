@@ -52,13 +52,13 @@ assert verify_portal_signal_receipt(receipt) is True
 - LLM context index: [llms.txt](llms.txt)
 - Prior art & clean-room attribution: [ATTRIBUTION_AND_PRIOR_ART.md](ATTRIBUTION_AND_PRIOR_ART.md)
 
-## Free Analog Org Brain & Computer-Use Ecosystem
+## Analog Org Brain & Computer-Use Ecosystem
 
 - **Open-Core Analog Org Brain Generator:** [Amarel-Taylor-Scott/org-brain-generator](https://github.com/Amarel-Taylor-Scott/org-brain-generator)
-- **Free Computer-Use Org Brain Overview:** [teleionlabs.com/computer-use](https://teleionlabs.com/computer-use)
-- **Free Zero-Login 0-100 Analog Contradiction Grader:** [teleionlabs.com/grader](https://teleionlabs.com/grader)
+- **Computer-Use Org Brain Overview:** [teleionlabs.com/computer-use](https://teleionlabs.com/computer-use)
+- **Zero-Login 0-100 Analog Contradiction Grader:** [teleionlabs.com/grader](https://teleionlabs.com/grader)
 - **Interactive Pre-Click Confidence Co-Pilot Playground:** [amarel-taylor-scott.github.io/playgrounds/pre-click-confidence-copilot](https://amarel-taylor-scott.github.io/playgrounds/pre-click-confidence-copilot/)
-- **Free One-Click Remote MCP Org Brain:** [app.teleionlabs.com/start](https://app.teleionlabs.com/start)
+- [Teleion Labs](https://teleionlabs.com/): Your Org Brain is a combined graph and vector database that supercharges your bots and agents.
 
 ## License
 
